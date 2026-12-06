@@ -1,0 +1,6 @@
+species	lifestyle	accession	length_bp	gc_percent	n_genes	n_ndh_genes	n_pseudogenes	pseudogenes
+Nicotiana tabacum	autotroph	NC_001879.2	155943	37.85	103	11	0	
+Ipomoea purpurea	autotroph	NC_009808.1	162046	37.48	103	11	0	
+Cuscuta gronovii	parasite	NC_009765.1	86744	37.72	81	0	0	
+Cuscuta reflexa	parasite	NC_009766.1	121521	38.22	89	0	0	
+Cuscuta campestris	parasite	NC_052920.1	86727	37.72	81	0	0	

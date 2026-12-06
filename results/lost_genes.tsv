@@ -1,0 +1,5 @@
+species	n_lost	n_lost_ndh	n_still_pseudogene	lost_genes	still_present_as_pseudogene
+Ipomoea purpurea	0	0	0		
+Cuscuta gronovii	22	11	0	matK, ndhA, ndhB, ndhC, ndhD, ndhE, ndhF, ndhG, ndhH, ndhI, ndhJ, ndhK, psaI, rpl23, rpl32, rpoA, rpoB, rpoC1, rpoC2, rps16, trnA, trnK	
+Cuscuta reflexa	14	11	0	ndhA, ndhB, ndhC, ndhD, ndhE, ndhF, ndhG, ndhH, ndhI, ndhJ, ndhK, rpl23, rps16, trnK	
+Cuscuta campestris	22	11	0	matK, ndhA, ndhB, ndhC, ndhD, ndhE, ndhF, ndhG, ndhH, ndhI, ndhJ, ndhK, psaI, rpl23, rpl32, rpoA, rpoB, rpoC1, rpoC2, rps16, trnA, trnK	

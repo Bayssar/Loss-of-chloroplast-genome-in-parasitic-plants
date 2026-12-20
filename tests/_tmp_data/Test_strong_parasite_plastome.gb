@@ -1,0 +1,38 @@
+LOCUS       TESTREC                  400 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Test strong parasite artificial test plastome.
+ACCESSION   TEST00003
+VERSION     TEST00003.1
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  Test strong parasite
+            .
+FEATURES             Location/Qualifiers
+     gene            1..90
+                     /gene="matK"
+     CDS             1..90
+                     /gene="matK"
+                     /translation="IWVFNYSWDYASKVIHSVVSPFIFTPADG"
+     gene            101..190
+                     /gene="rpoA"
+     CDS             101..190
+                     /gene="rpoA"
+                     /translation="WCLAKSYPQPWRFNECFSHKQLQTPWNVW"
+     gene            201..290
+                     /gene="rps4"
+     CDS             201..290
+                     /gene="rps4"
+                     /translation="QWIMAKYGMVWWEHWKLEDSSDNDQFALQ"
+     gene            301..390
+                     /gene="rpl2"
+     CDS             301..390
+                     /gene="rpl2"
+                     /translation="QECYYCPWMVKTICLADEYVCHQLYKFCM"
+ORIGIN
+        1 ggcttttagt cgtgggatga tcagtgggta aaggtggcgc ggggtaacgc gcgctaaggc
+       61 tcagctgcaa cgcggagctg gtgtgttatc cattcatggc agacaactaa tacgcataag
+      121 cgtagccaac cgcattagcg tatgaacaaa ataatgcgag ttgggcgtac atacagttat
+      181 agtgtttacc gatctcaggg atatagaatc ctaaatcaga aatggaacaa agcacccttg
+      241 gtgtatctct tctccatttc cgccgcgtgc gagttccgcg tcttctatat atccacgccg
+      301 ccagcagcta aaaggagtga aggtttactt cgagatatga ggtggagatg agcccgtaac
+      361 gtgcttgcaa ctgaggtaca tgcggttagt acgaaacctt
+//

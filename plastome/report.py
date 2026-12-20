@@ -97,3 +97,59 @@ def print_loss_summary(plastomes, reference_name, lost_function):
             if len(lost) > 15:
                 preview += f", ... (+{len(lost) - 15} more)"
             print(f"  full list: {preview}")
+
+
+def print_variation_summary(rows, reference_name):
+    """Console table: one line per gene and species.
+
+    rows is a list of GeneResult objects (see variation.py).
+    """
+    print(f"  {'gene':<7}{'species':<22}{'status':<12}{'length':>7}"
+          f"{'identity':>10}{'mismatch':>10}{'gap bp':>8}{'insertions':>11}")
+    for row in rows:
+        if row.comparison is None:
+            print(f"  {row.gene:<7}{row.species:<22}{row.status:<12}"
+                  f"{row.length:>7}{'-':>10}{'-':>10}{'-':>8}{'-':>11}")
+            continue
+        c = row.comparison
+        print(f"  {row.gene:<7}{row.species:<22}{row.status:<12}{row.length:>7}"
+              f"{c.identity:>9.1f}%{c.mismatches:>10}{c.deleted_bases:>8}"
+              f"{len(c.insertions):>11}")
+
+
+def write_variation_tables(rows, reference_name, out_dir):
+    """Write variation_summary.tsv and variation_positions.tsv.
+
+    The positions file lists every mismatch and every missing base, with the
+    reference base and what the other species has there.
+    """
+    summary_path = os.path.join(out_dir, "variation_summary.tsv")
+    positions_path = os.path.join(out_dir, "variation_positions.tsv")
+
+    with open(summary_path, "w") as handle:
+        handle.write("gene\tspecies\tstatus\tlength_bp\tidentity_percent\t"
+                     "mismatches\tgap_bases\tinsertion_events\tinserted_bases\n")
+        for row in rows:
+            c = row.comparison
+            if c is None:
+                handle.write(f"{row.gene}\t{row.species}\t{row.status}\t"
+                             f"{row.length}\t\t\t\t\t\n")
+            else:
+                handle.write(f"{row.gene}\t{row.species}\t{row.status}\t{row.length}"
+                             f"\t{c.identity:.2f}\t{c.mismatches}\t{c.deleted_bases}"
+                             f"\t{len(c.insertions)}\t{c.inserted_bases}\n")
+
+    with open(positions_path, "w") as handle:
+        handle.write(f"gene\tspecies\tposition_in_{reference_name.replace(' ', '_')}"
+                     "\ttype\treference_base\tspecies_base\n")
+        for row in rows:
+            c = row.comparison
+            if c is None:
+                continue
+            for index, state in enumerate(c.states):
+                if state == 0:
+                    continue
+                kind = "mismatch" if state == 1 else "gap"
+                handle.write(f"{row.gene}\t{row.species}\t{index + 1}\t{kind}\t"
+                             f"{c.reference[index]}\t{c.other_bases[index]}\n")
+    return summary_path, positions_path

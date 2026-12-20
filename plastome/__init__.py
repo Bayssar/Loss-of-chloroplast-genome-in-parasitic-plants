@@ -10,6 +10,9 @@ The package is split into one module per job, as recommended in Lecture 7:
     compare   set operations, alignments, distance matrix, tree
     plots     matplotlib figures
     report    console table and TSV files
+    variation base-by-base differences inside shared genes (accD, rrn16 ...)
+    ml        gene table, decision tree, random forest, PCA (scikit-learn)
+    ml_plots  figures of the machine learning step
 
 Typical use:
 
@@ -20,4 +23,4 @@ Typical use:
 """
 
 __version__ = "1.0"
-__all__ = ["download", "parse", "compare", "plots", "report"]
+__all__ = ["download", "parse", "compare", "plots", "report", "variation", "ml", "ml_plots"]

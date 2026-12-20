@@ -140,3 +140,74 @@ def plot_tree(tree, out_dir):
     figure.savefig(path, dpi=150)
     plt.close(figure)
     return path
+
+
+def plot_variation(gene, reference_name, results, out_dir, window=50):
+    """Show where a gene differs from the reference, base by base.
+
+    Top: one row per species. Along the reference gene, a red line is a
+    mismatch (mutation), a black line is a gap (deletion in that species) and
+    a blue triangle is an insertion. Bottom: % identity in a sliding window.
+    results is the list of GeneResult objects from variation.analyse_gene.
+    """
+    shown = [r for r in results if r.comparison is not None]
+    skipped = [f"{r.species} ({r.status})" for r in results if r.comparison is None]
+    if not shown:
+        return None
+
+    length = len(shown[0].comparison.states)
+    figure, (strips, lines) = plt.subplots(
+        2, 1, figsize=(11, 2.6 + 0.55 * len(shown) + 2.6), sharex=True,
+        gridspec_kw={"height_ratios": [0.55 * len(shown) + 0.8, 2.6]})
+
+    labels = []
+    for row, result in enumerate(shown):
+        comparison = result.comparison
+        strips.add_patch(plt.Rectangle((0, row - 0.4), length, 0.8,
+                                       color="#cfe8cf", linewidth=0))
+        for state, color in ((1, "#d62828"), (2, "#111111")):
+            positions = [p - 0.5 for p in comparison.positions(state)]
+            strips.vlines(positions, row - 0.4, row + 0.4, color=color, linewidth=0.8)
+        if comparison.insertions:
+            strips.plot([min(pos, length) for pos, _ in comparison.insertions],
+                        [row + 0.5] * len(comparison.insertions), "v",
+                        color="#1d4ed8", markersize=3.5, linestyle="none")
+        label = result.species.replace(" ", "\n", 1)
+        if result.status == "pseudogene":
+            label += " (pseudo)"
+        labels.append(label)
+        lines.plot(range(1, length + 1), comparison.window_identity(window),
+                   linewidth=1.3, label=f"{result.species} ({comparison.identity:.1f}%)")
+
+    strips.set_ylim(-0.7, len(shown) - 0.2)
+    strips.set_yticks(range(len(shown)))
+    strips.set_yticklabels(labels, fontsize=8)
+    strips.invert_yaxis()
+    strips.set_xlim(0, length)
+    handles = [plt.Rectangle((0, 0), 1, 1, color="#cfe8cf"),
+               plt.Line2D([], [], color="#d62828"),
+               plt.Line2D([], [], color="#111111"),
+               plt.Line2D([], [], color="#1d4ed8", marker="v", linestyle="none")]
+    strips.legend(handles, ["identical base", "mismatch (mutation)",
+                            "gap (base missing)", "insertion"],
+                  fontsize=7, ncol=4, loc="lower center",
+                  bbox_to_anchor=(0.5, 1.0), frameon=False)
+
+    # zoom in when every species is very similar, so small dips stay visible
+    lowest = min(float(r.comparison.window_identity(window).min()) for r in shown)
+    lines.set_ylim(max(0.0, 10 * int((lowest - 5) // 10)), 101)
+    lines.set_ylabel(f"% identity ({window}-bp window)")
+    lines.set_xlabel(f"Position in the {reference_name} {gene} gene (bp)")
+    lines.grid(alpha=0.3)
+    lines.legend(fontsize=7, loc="lower left", ncol=2)
+
+    title = f"{gene}: variation compared with {reference_name}"
+    if skipped:
+        title += "\nnot shown: " + ", ".join(skipped)
+    figure.suptitle(title, fontsize=10)
+    figure.tight_layout()
+
+    path = os.path.join(out_dir, f"variation_{gene}.png")
+    figure.savefig(path, dpi=150, bbox_inches="tight")
+    plt.close(figure)
+    return path

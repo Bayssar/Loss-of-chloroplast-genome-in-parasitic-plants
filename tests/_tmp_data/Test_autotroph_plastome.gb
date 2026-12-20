@@ -1,0 +1,89 @@
+LOCUS       TESTREC                 1200 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Test autotroph artificial test plastome.
+ACCESSION   TEST00001
+VERSION     TEST00001.1
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  Test autotroph
+            .
+FEATURES             Location/Qualifiers
+     gene            1..90
+                     /gene="rbcL"
+     CDS             1..90
+                     /gene="rbcL"
+                     /translation="FWDKESRSPHESAPQYARKIWEMAAAVAP"
+     gene            101..190
+                     /gene="matK"
+     CDS             101..190
+                     /gene="matK"
+                     /translation="HQATIRSVINIIRLAQVEGLEMTQTHLLW"
+     gene            201..290
+                     /gene="psbA"
+     CDS             201..290
+                     /gene="psbA"
+                     /translation="STPWCSIPQGNVNDRTEGTPNSASCLYWW"
+     gene            301..390
+                     /gene="psaB"
+     CDS             301..390
+                     /gene="psaB"
+                     /translation="PGGTIAHVVIPTNWNRKVYAPTFTVHQCS"
+     gene            401..490
+                     /gene="ndhA"
+     CDS             401..490
+                     /gene="ndhA"
+                     /translation="NWVHTQSNQNAVVYYMRYAIGVWGDVKCD"
+     gene            501..590
+                     /gene="ndhB"
+     CDS             501..590
+                     /gene="ndhB"
+                     /translation="DARAKIKEYGNLDGGKTGKLRMSSEALPM"
+     gene            601..690
+                     /gene="ndhD"
+     CDS             601..690
+                     /gene="ndhD"
+                     /translation="QHKEKTHYQAIAPFCGRTQVITRITAPWM"
+     gene            701..790
+                     /gene="ndhF"
+     CDS             701..790
+                     /gene="ndhF"
+                     /translation="QCLFHCLDDLLGQWKFAVCWHWRGYTCPH"
+     gene            801..890
+                     /gene="rpoA"
+     CDS             801..890
+                     /gene="rpoA"
+                     /translation="NEHWQWHSEPLTSAMYPLAGHMWFMQHKE"
+     gene            901..990
+                     /gene="rps4"
+     CDS             901..990
+                     /gene="rps4"
+                     /translation="PVNVSVIDCDFGGVHKMYTKNMMELIYSF"
+     gene            1001..1090
+                     /gene="rpl2"
+     CDS             1001..1090
+                     /gene="rpl2"
+                     /translation="WVEMCQDPFFMEYWPDWVIWDKNLWVERK"
+     gene            1101..1190
+                     /gene="rpl2"
+                     /pseudo=""
+ORIGIN
+        1 aagaaataac ctcatcccat tggtgacgaa aggttgtaag tagctggccg ccgagatagc
+       61 tgagcggcga accactagaa aaggttcaga ccccggagcc cagccgtcac gattgttatg
+      121 cgtataagcc cggttcacta cgtccgttct ggcaagccgg ggctaatccg tcattgtcaa
+      181 gagacatctt tcgtctcatt aggctactaa cgccgccggg tcgttactcg aaaagcaggt
+      241 ggaattggtg tattcagctt gctcgatttg atcgatctgc aaggtgctgt ctagatagat
+      301 accatggccc ggaagtacgg gcttctggcg catgtcgcac tcgtccctgg tcacgaactg
+      361 tacaaacatt ggacactctt tcccgttctg gtacaaaatg tgctccaatc atgcatgaaa
+      421 cagatacatc gcttgggcca cgtagtctag agcacactaa atgagacatc ttagaggaga
+      481 taggcgtaga tccggttact agccgtgatg caaggtgggg gaacgggatg ttgtaacatg
+      541 cgggtgtgca cgccactaag acgaaaccta gtgcctcttg ctagtcatta ttagtacgaa
+      601 gggttgtgct ccgatagttg aaaatgtggt gttatgctca cggcgtggtg tgtctttaac
+      661 cccaagctat caatactgaa taggctacat atgttatact ccgtgtcgta aggatgacgg
+      721 ctccgctact ggtggtctgt cgcctcagcc gttgaccgca acaccgtgaa gcacgggtaa
+      781 ggcagcagaa aggcgagaac tgcaggagag cgtatttgcg caaccctgag ggtctagaga
+      841 gtccacctgg gcctttacgg aactatattg gtttaataaa acgggtccag caagtggatt
+      901 tgggtccaga ctgaatctct cacggcttgt ctttatgcca ttaaacttgc cagattctac
+      961 tccgcaccta ctcacactta ataatacaag tgtccgttct tctggcggca ggcggggtgt
+     1021 accgccactc cttcaacaat ttccactcgc tgccgcgtga gctagagtga agccaatcct
+     1081 actcgaactt cgacctgttg taccatatct gcaaattccc tgccgagata ccgtaatatg
+     1141 tggtatatgg cgagttaaaa agggagatat gacggcccat gtggggaacg tgaacgtacg
+//

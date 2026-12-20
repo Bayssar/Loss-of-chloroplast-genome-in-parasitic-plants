@@ -27,27 +27,19 @@ def cache_path(species, data_dir):
     return os.path.join(data_dir, safe_name + "_plastome.gb")
 
 
-def _first_hit(query):
-    """Run one NCBI search and return the first id, or None."""
+def search_plastome_id(species):
+    """Return the NCBI id of the best complete plastome for a species.
+
+    Returns None when the search gives no hit.
+    """
+    query = (f'"{species}"[Organism] AND (chloroplast[Title] OR plastid[Title]) '
+             f'AND "complete genome"[Title]')
     handle = Entrez.esearch(db="nucleotide", term=query, retmax=1, sort="relevance")
     result = Entrez.read(handle)
     handle.close()
     time.sleep(REQUEST_DELAY)
     id_list = result["IdList"]
     return id_list[0] if id_list else None
-
-
-def search_plastome_id(species):
-    """Return the NCBI id of the best complete plastome for a species.
-
-    RefSeq records (accessions starting with NC_) are tried first: they are
-    curated reference genomes with consistent gene annotation. Only if a
-    species has no RefSeq plastome do we fall back to any complete plastome.
-    Returns None when nothing is found.
-    """
-    query = (f'"{species}"[Organism] AND (chloroplast[Title] OR plastid[Title]) '
-             f'AND "complete genome"[Title]')
-    return _first_hit(query + " AND refseq[filter]") or _first_hit(query)
 
 
 def fetch_plastome(species, data_dir="data"):

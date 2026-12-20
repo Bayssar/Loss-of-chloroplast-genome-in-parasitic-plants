@@ -1,0 +1,69 @@
+LOCUS       TESTREC                  900 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Test mild parasite artificial test plastome.
+ACCESSION   TEST00002
+VERSION     TEST00002.1
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  Test mild parasite
+            .
+FEATURES             Location/Qualifiers
+     gene            1..90
+                     /gene="rbcL"
+     CDS             1..90
+                     /gene="rbcL"
+                     /translation="CDDNGLKYHYCWGQPTNVRTKCANRMPQT"
+     gene            101..190
+                     /gene="matK"
+     CDS             101..190
+                     /gene="matK"
+                     /translation="GVGIIAGMGFTTNTVGRQTNWNNRGPRTI"
+     gene            201..290
+                     /gene="psbA"
+     CDS             201..290
+                     /gene="psbA"
+                     /translation="SKSTTNRRNWVRSIMGYKSLLTVTTYWQL"
+     gene            301..390
+                     /gene="psaB"
+     CDS             301..390
+                     /gene="psaB"
+                     /translation="HSTNYDMAHECWCKWIETFKIHCQCCNNG"
+     gene            401..490
+                     /gene="ndhD"
+                     /pseudo=""
+     gene            501..590
+                     /gene="ndhF"
+     CDS             501..590
+                     /gene="ndhF"
+                     /translation="IADEDACANKFGGTAPWCIFCANYELMSA"
+     gene            601..690
+                     /gene="rpoA"
+     CDS             601..690
+                     /gene="rpoA"
+                     /translation="LRVYCKPYFSIDMEARFTWPSTMFMKKYQ"
+     gene            701..790
+                     /gene="rps4"
+     CDS             701..790
+                     /gene="rps4"
+                     /translation="AVFCKCFGGERITCIIRDKDWIYYNKQKT"
+     gene            801..890
+                     /gene="rpl2"
+     CDS             801..890
+                     /gene="rpl2"
+                     /translation="AFCPQGETDIEEAGIEHATRRLVPHHQQT"
+ORIGIN
+        1 aatcatgaag gggataagca tatttcaaga ggactcagtt cgtagaaagt caatatggtc
+       61 ggttttgtcc tgtaaagcct aaacgtcgtc gactagcgcc tctgcttatc tatgtgttgg
+      121 accttagttc aatctcatcg ctcattgctc agatatgtgt aagctgcact ttgcagtaga
+      181 ttcgtctgag ggggtactca gactcgaaat gcggagtgct tgtctcggca ctcgcgcccg
+      241 ttgggtgagg ttcggttacg tcaagcgata gctgtcggct accggctgga gcccaggacc
+      301 attgcgagtc atttgatttc tttaatcaca tgtagagcca ctagtatcat cacaacagcc
+      361 gtacacatca ctgtcaccct cggtctctgg aatggtgctc aaccctacag taccgacacc
+      421 atgccggatt atgagactgg tctccttgtt gcttctggac gtccgcgaaa cgagggtatt
+      481 agcccctatg attccgccgt tccagcctta tttttgccca aaatttcgag gtatcgaata
+      541 cccgcacgaa ctcaggtagg agagggtgca agtagaattt cccaagcgaa cctagaaccc
+      601 aatagcattc ctctgacttt ctcgcagcct gtttcttgcg atatgatggc ttgtcctggt
+      661 actatttatt ggcccctttc tggtgggata ctaaagggtc gattctaaga gtcaagttat
+      721 ccgcggtttg acgcggcccc tctgccattg ccctacccaa tccgtaagag agttaatcct
+      781 agctaggaca tccgtcagta ccggacccag agagacgctc gaagcaactt gtggacaaac
+      841 gcgcaccgac tctagttgca actctcgaac cagcccttta gcagataagg cgtcacccct
+//

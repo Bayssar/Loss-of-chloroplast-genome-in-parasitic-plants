@@ -17,7 +17,7 @@ import sys
 
 from Bio import Phylo
 
-from plastome import compare, download, parse, plots, report
+from plastome import compare, download, parse, plots, report, variation
 
 # The species to compare. Add or remove lines freely; the rest adapts.
 SPECIES = {
@@ -29,6 +29,9 @@ SPECIES = {
 }
 REFERENCE = "Nicotiana tabacum"            # losses are measured against this one
 MARKER_GENE = "rbcL"                       # marker for the protein alignments
+# Genes that parasite and relatives share, compared base by base (step 8).
+# accD and the rRNA genes rrn16 / rrn23 were suggested by the instructor.
+VARIATION_GENES = ["accD", "rrn16", "rrn23", "rbcL"]
 
 # data/ and results/ always live next to this file, wherever you start Python
 # from (for example with the Run button in VS Code)
@@ -128,6 +131,24 @@ def main():
         made.append(plots.plot_identity_heatmap(names, matrix,
                                                 args.results_dir, args.marker))
     for path in made:
+        print("  saved", os.path.relpath(path, BASE_DIR))
+
+    print("\n8) Variation inside shared genes (" + ", ".join(VARIATION_GENES) + ")")
+    aligner = variation.make_nucleotide_aligner()
+    gene_paths = {name: path for name, path in paths.items() if name in plastomes}
+    all_rows = []
+    for gene in VARIATION_GENES:
+        reference_dna, reference_status, rows = variation.analyse_gene(
+            gene_paths, gene, REFERENCE, aligner)
+        if reference_dna is None:
+            print(f"  {gene}: not found in {REFERENCE}, skipped")
+            continue
+        all_rows.extend(rows)
+        figure_path = plots.plot_variation(gene, REFERENCE, rows, args.results_dir)
+        if figure_path:
+            print("  saved", os.path.relpath(figure_path, BASE_DIR))
+    report.print_variation_summary(all_rows, REFERENCE)
+    for path in report.write_variation_tables(all_rows, REFERENCE, args.results_dir):
         print("  saved", os.path.relpath(path, BASE_DIR))
 
     print(f"\nDone. All tables and figures are in the "
